@@ -26,6 +26,16 @@
                 "panel": "dedicated"
             },
             "problemMatcher": []
+        },
+        {
+            "label": "Simulate emu5051",
+            "type": "shell",
+            "command": "/usr/local/bin/emu8051",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
         }
     ]
 }
