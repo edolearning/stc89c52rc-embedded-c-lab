@@ -1,0 +1,29 @@
+{
+    "configurations": [
+        {
+            "name": "SDCC-8051",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/usr/share/sdcc/include",
+                "/usr/share/sdcc/include/mcs51"
+            ],
+            "defines": [
+                "__SDCC",
+                "__SDCC_mcs51",
+                "__sfr=volatile unsigned char",
+                "__sbit=volatile unsigned char",
+                "__bit=unsigned char",
+                "__data=",
+                "__idata=",
+                "__xdata=",
+                "__code=",
+                "__at(x)="
+            ],
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "c99",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}
+

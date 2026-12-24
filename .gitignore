@@ -1,0 +1,15 @@
+.venv/
+build/
+__pycache__/
+*.pyc
+*.ihx
+*.lk
+*.lst
+*.map
+*.mem
+*.rel
+*.rst
+*.sym
+*.asm
+*.pdf
+.DS_Store
