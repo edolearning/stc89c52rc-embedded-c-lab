@@ -34,6 +34,13 @@ void uart_puts(const char *str) {
     }
 }
 
+void uart_puthex(uint8_t value) {
+    static __code uint8_t hex[] = "0123456789ABCDEF";
+
+    uart_putc(hex[(value >> 4) & 0x0F]);
+    uart_putc(hex[value & 0x0F]);
+}
+
 char uart_getc(void) {
     char c;
 
@@ -53,10 +60,21 @@ void main(void) {
 
     while (1) {
         rx = uart_getc();
-        if (rx == '\r') {
-            uart_puts("\r\n");
-        } else {
+        uart_puts("RX=0x");
+        uart_puthex((uint8_t)rx);
+        uart_putc(' ');
+
+        if (rx >= 0x20 && rx <= 0x7E) {
+            uart_putc('[');
             uart_putc(rx);
+            uart_putc(']');
+        } else if (rx == '\r') {
+            uart_puts("<CR>");
+        } else if (rx == '\n') {
+            uart_puts("<LF>");
+        } else {
+            uart_puts("<CTRL>");
         }
+        uart_puts("\r\n");
     }
 }
