@@ -34,15 +34,8 @@ void uart_puts(const char *str) {
     }
 }
 
-void uart_puthex(uint8_t value) {
-    static __code uint8_t hex[] = "0123456789ABCDEF";
-
-    uart_putc(hex[(value >> 4) & 0x0F]);
-    uart_putc(hex[value & 0x0F]);
-}
-
-char uart_getc(void) {
-    char c;
+uint8_t uart_getc(void) {
+    uint8_t c;
 
     while (!RI);
     c = SBUF;
@@ -51,7 +44,9 @@ char uart_getc(void) {
 }
 
 void main(void) {
-    char rx;
+    uint8_t rx;
+    uint8_t previous_was_cr = 0;
+
     delay_ms(500);      // Let power & USB-TTL settle after cold boot
     uart_init();
 
@@ -60,21 +55,18 @@ void main(void) {
 
     while (1) {
         rx = uart_getc();
-        uart_puts("RX=0x");
-        uart_puthex((uint8_t)rx);
-        uart_putc(' ');
 
         if (rx >= 0x20 && rx <= 0x7E) {
-            uart_putc('[');
             uart_putc(rx);
-            uart_putc(']');
+            previous_was_cr = 0;
         } else if (rx == '\r') {
-            uart_puts("<CR>");
+            uart_puts("\r\n");
+            previous_was_cr = 1;
         } else if (rx == '\n') {
-            uart_puts("<LF>");
-        } else {
-            uart_puts("<CTRL>");
+            if (!previous_was_cr) {
+                uart_puts("\r\n");
+            }
+            previous_was_cr = 0;
         }
-        uart_puts("\r\n");
     }
 }
