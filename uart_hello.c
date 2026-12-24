@@ -11,6 +11,8 @@ void uart_init(void) {
     P3_0 = 1;           // Ensure RXD pin weak pull-up is enabled
     P3_1 = 1;           // Ensure TXD pin is idle high
     SCON = 0x50;        // Mode 1: 8-bit UART, variable baud rate, REN=1
+    RI = 0;             // Clear any receive flag left after reset
+    TI = 0;             // Clear any transmit flag left after reset
     PCON &= 0x7F;       // SMOD = 0
     TMOD &= 0x0F;       // Clear Timer 1 bits
     TMOD |= 0x20;       // Timer 1 Mode 2: 8-bit auto-reload
@@ -20,6 +22,7 @@ void uart_init(void) {
 }
 
 void uart_putc(char c) {
+    TI = 0;
     SBUF = c;
     while (!TI);
     TI = 0;
@@ -32,9 +35,12 @@ void uart_puts(const char *str) {
 }
 
 char uart_getc(void) {
+    char c;
+
     while (!RI);
+    c = SBUF;
     RI = 0;
-    return SBUF;
+    return c;
 }
 
 void main(void) {
